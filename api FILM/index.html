@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2a2524" />
+  <meta name="description"
+    content="Find your next favorite film. Search movies and explore their details with Movie Explorer." />
+  <title>Frame — Movie Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="Frame home"><span class="brand-icon">f.</span><span>frame</span></a>
+    <nav class="main-nav"><a class="nav-active" href="#home-demo">Explore</a><a href="#search-form"
+        id="search-nav">Search</a></nav>
+    <button class="settings-link" id="api-button" type="button"><span class="status-dot"></span><span
+        id="api-label">Demo mode</span><span aria-hidden="true">⚙</span></button>
+  </header>
+
+  <main id="top">
+    <section class="hero" id="hero-title-area" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="feature-badge">DEMO MODE</span> FOUR GHIBLI FILMS TO EXPLORE</div>
+        <h1 id="hero-title">Spirited Away</h1>
+        <div class="feature-meta"><span>2001</span><span>Animation · Adventure</span><span class="feature-rating">★
+            8.6</span></div>
+        <p class="intro">Chihiro stumbles into a world of spirits and must find her courage to save her parents and make
+          her way home.</p>
+        <div class="feature-actions"><button class="watch-button" id="featured-details"><span>▶</span> View film
+            details</button><a class="more-link" href="#home-demo">Browse the four films <span>↓</span></a></div>
+        <form class="search" id="search-form" role="search">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search-input" type="search" placeholder="Search for a film…" autocomplete="off"
+            aria-label="Search movie titles" />
+          <button type="submit">Search <span aria-hidden="true">↗</span></button>
+        </form>
+        <div class="search-hint"><span class="hint-spark">✳</span> Try a title like “Dune”, “Little Women”, or “The
+          Matrix”</div>
+      </div>
+      <div class="hero-backdrop" aria-hidden="true"></div>
+    </section>
+
+    <section class="quote-strip" aria-label="A note about film stories">
+      <p>“Some stories stay with us long after the screen goes dark.”</p><span>A LITTLE FRAME, A LOT OF MAGIC</span>
+    </section>
+
+    <section class="demo-home" id="home-demo" aria-labelledby="demo-heading">
+      <div class="demo-heading">
+        <div>
+          <div class="eyebrow results-eyebrow"><span class="eyebrow-line"></span> STUDIO GHIBLI SHOWCASE</div>
+          <h2 id="demo-heading">Four films, one lovely scroll</h2>
+        </div><span class="demo-note">SCROLL TO EXPLORE <span>↔</span></span>
+      </div>
+      <div class="shelf-wrap"><button class="shelf-arrow shelf-prev" id="shelf-prev" type="button"
+          aria-label="Scroll posters left">‹</button>
+        <div class="shelf" id="demo-grid" aria-label="Sample movie titles"></div><button class="shelf-arrow shelf-next"
+          id="shelf-next" type="button" aria-label="Scroll posters right">›</button>
+      </div>
+    </section>
+
+    <section class="results hidden" id="results" aria-live="polite" aria-labelledby="results-heading">
+      <div class="results-header">
+        <div>
+          <div class="eyebrow results-eyebrow"><span class="eyebrow-line"></span> THE SEARCH</div>
+          <h2 id="results-heading">Your results</h2>
+        </div>
+        <div class="result-count" id="result-count"></div>
+      </div>
+      <div class="movie-grid" id="movie-grid"></div>
+      <div class="empty-state hidden" id="empty-state">
+        <div class="empty-icon">⌕</div>
+        <h3 id="empty-title">No films found</h3>
+        <p id="empty-copy">Try a different title or check the spelling.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer><span class="footer-brand"><span class="brand-icon">f.</span> frame</span><span>A little film finder, made
+      with curiosity.</span><a class="footer-credit" href="https://www.ghibli.jp/works/" target="_blank"
+      rel="noreferrer">Film details & artwork: Studio Ghibli ↗</a><span>© 2026 FRAME</span></footer>
+
+  <dialog id="detail-dialog" class="detail-dialog"><button class="close-dialog" aria-label="Close">×</button>
+    <div id="detail-content"></div>
+  </dialog>
+  <dialog id="settings-dialog" class="settings-dialog"><button class="close-dialog" aria-label="Close">×</button>
+    <div class="eyebrow results-eyebrow"><span class="eyebrow-line"></span> SEARCH SETTINGS</div>
+    <h2>Connect your film search</h2>
+    <p class="settings-intro">Add a free OMDb key to search its full movie database. Your key stays in this browser.
+      Demo search works without a key.</p>
+    <form id="settings-form"><label for="api-key">OMDb API key</label><input id="api-key" type="password"
+        placeholder="Paste your key" autocomplete="off" />
+      <div class="settings-actions"><button type="button" class="text-button" id="clear-key">Use demo
+          mode</button><button type="submit" class="primary-button">Save key <span>↗</span></button></div>
+    </form>
+    <p class="settings-help">Get a free key at <a href="https://www.omdbapi.com/apikey.aspx" target="_blank"
+        rel="noreferrer">omdbapi.com/apikey.aspx ↗</a>.</p>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+
+</html>
